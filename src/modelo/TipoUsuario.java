@@ -6,11 +6,12 @@ public enum TipoUsuario {
 
     private final int limiteEmprestimos;
 
+    public int getLimiteEmprestimos(){
+        return limiteEmprestimos;
+    }
+
     TipoUsuario(int limite){
         this.limiteEmprestimos = limite;
     }
 
-    public int getLimiteEmprestimos(){
-        return limiteEmprestimos;
-    }
 }

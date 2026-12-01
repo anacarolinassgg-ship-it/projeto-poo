@@ -3,6 +3,11 @@ package modelo;
 public class Dvd extends ItemAcervo{
     private int duracao;
 
+    public Dvd (int codigo, String titulo, int duracao){
+        super(codigo, titulo);
+        this.duracao = duracao;
+    }
+
     @Override
     public int prazoDias(){
         return 3;
@@ -10,11 +15,6 @@ public class Dvd extends ItemAcervo{
 
     public int getDuracao(){
         return duracao;
-    }
-
-    public Dvd (int codigo, String titulo, int duracao){
-        super(codigo, titulo);
-        this.duracao = duracao;
     }
 
     @Override 

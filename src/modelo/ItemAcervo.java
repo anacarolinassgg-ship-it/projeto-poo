@@ -5,6 +5,12 @@ public abstract class ItemAcervo {
     private String titulo;
     private boolean disponivel;
 
+    protected ItemAcervo(int codigo, String titulo){
+        this.codigo = codigo;
+        this.titulo = titulo;
+        disponivel = true;
+    }
+
     public int getCodigo(){
         return codigo;
     }
@@ -22,12 +28,6 @@ public abstract class ItemAcervo {
     }
 
     public void devolver (){
-        disponivel = true;
-    }
-
-    protected ItemAcervo(int codigo, String titulo){
-        this.codigo = codigo;
-        this.titulo = titulo;
         disponivel = true;
     }
 

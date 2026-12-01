@@ -5,6 +5,12 @@ public class Usuario {
     private String nome;
     private TipoUsuario perfil;
 
+    public Usuario(int matricula, String nome, TipoUsuario perfil){
+        this.matricula = matricula;
+        this.nome = nome;
+        this.perfil = perfil;
+    }
+
     public int getMatricula(){
         return matricula;
     }
@@ -19,12 +25,6 @@ public class Usuario {
 
     public int getLimite(){
         return perfil.getLimiteEmprestimos();
-    }
-
-    public Usuario(int matricula, String nome, TipoUsuario perfil){
-        this.matricula = matricula;
-        this.nome = nome;
-        this.perfil = perfil;
     }
 
     @Override 

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import modelo.Dvd;
+import modelo.Emprestimo;
 import modelo.ItemAcervo;
 import modelo.Livro;
 import modelo.Revista;
@@ -31,5 +32,13 @@ public class Main {
 
         System.out.println(user1);
         System.out.println(user2);
+
+        Emprestimo emp1 = new Emprestimo(user1, acervo.get(0));
+        Emprestimo emp2 = new Emprestimo(user2, acervo.get(2));
+        Emprestimo emp3 = new Emprestimo(user2, acervo.get(0));
+        
+        System.out.println(emp1);
+        System.out.println(emp2);
+        System.out.println(emp3);
     }
 }
