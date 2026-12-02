@@ -30,12 +30,6 @@ public class Main {
         b1.novoUsuario(new Usuario(202602, "Maria Joaquina", TipoUsuario.ALUNO));
         b1.novoUsuario(new Usuario(202603, "Ivan", TipoUsuario.PROFESSOR));
         
-        try {
-            b1.emprestar(1, 202601);
-        } catch (NaoEncontradoException e){
-            return;
-        }
-        
 
         int opcao = 0;
         Scanner sc = new Scanner(System.in);
@@ -54,18 +48,76 @@ public class Main {
             opcao = sc.nextInt();
 
             switch (opcao) {
-                case 1:
-                    System.out.println("Opção escolhida: " + opcao);
-                    break;
+                case 1: {
+                    System.out.println("Digite o tipo de item que será cadastrado: \n1 - Livro \n2 - Revista \n3 - DVD");
+                    int numTipo = sc.nextInt();
                 
-                case 2:
-                    System.out.println("Opção escolhida: " + opcao);
-                    break;
+                    System.out.println("Digite código do item: ");
+                    int codigo = sc.nextInt();
+                    String titulo = sc.nextLine();
 
-                case 3:
-                    System.out.println("Opção escolhida: " + opcao);
-                    break;
+                    if (numTipo == 1){
+                        System.out.println("Digite o autor: ");
+                        String autor = sc.nextLine();
+                        System.out.println("Digite o ISBN: ");
+                        String isbn = sc.nextLine();
 
+                        b1.novoItem(new Livro(codigo, titulo, autor, isbn));
+                    } else if (numTipo == 2){
+                        System.out.println("Digite a edição: ");
+                        int edicao = sc.nextInt();
+                        sc.nextLine();
+
+                        b1.novoItem(new Revista(codigo, titulo, edicao));
+                    } else if (numTipo == 3){
+                        System.out.println("Digite a duração: ");
+                        int duracao = sc.nextInt();
+                        sc.nextLine();
+
+                        b1.novoItem(new Dvd(codigo, titulo, duracao));
+                    } else {
+                        System.out.println("Opção inválida");
+                        break;
+                    }
+                    System.out.println("Item cadastrado com sucesso");
+                    break;
+                }
+                case 2: {
+                    System.out.println("Digite o número da matrícula: ");
+                    int matricula = sc.nextInt();
+                    sc.nextLine();
+                    System.out.println("Digite o nome do usuário: ");
+                    String nome = sc.nextLine();
+                    System.out.println("Digite o perfil do usuário: \n1 - Professor \n2 - Aluno");
+                    int numPerfil = sc.nextInt();
+                    TipoUsuario tipoUsuario;
+                    if (numPerfil == 1) {
+                        tipoUsuario = TipoUsuario.PROFESSOR;
+                    } else if (numPerfil == 2) {
+                        tipoUsuario = TipoUsuario.ALUNO;
+                    } else {
+                        System.out.println("Opção inválida");
+                        break;
+                    }
+
+                    b1.novoUsuario(new Usuario(matricula, nome, tipoUsuario));
+                    System.out.println("Usuário cadastrado com sucesso");
+                    break;
+                }
+                case 3: {
+                    System.out.println("Digite a matrícula: ");
+                    int matricula = sc.nextInt();
+                    System.out.println("Digite o código do item para empréstimo: ");
+                    int codigo = sc.nextInt();
+
+                    try {
+                        b1.emprestar(codigo, matricula);
+                        System.out.println("Empréstimo realizado");
+                    } catch (ItemIndisponivelException | LimiteEmprestimosException | NaoEncontradoException e){
+                        System.out.println("Erro: " + e.getMessage());
+                    }
+                    break;
+                }
                 case 4: {
                     System.out.println("Digite o código do item: ");
                     int codigo = sc.nextInt();
