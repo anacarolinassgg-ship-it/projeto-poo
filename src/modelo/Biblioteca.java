@@ -3,6 +3,7 @@ package modelo;
 import java.util.ArrayList;
 import java.util.List;
 
+import excecoes.CadastroDuplicadoException;
 import excecoes.ItemIndisponivelException;
 import excecoes.LimiteEmprestimosException;
 import excecoes.NaoEncontradoException;
@@ -13,11 +14,22 @@ public class Biblioteca {
     private List<Usuario> usuarios = new ArrayList<>();
     private List<Emprestimo> emprestimos = new ArrayList<>();
 
-    public void novoItem (ItemAcervo item){
+    public void novoItem (ItemAcervo item) throws CadastroDuplicadoException{
+        for (ItemAcervo i : acervo) {
+            if(i.getCodigo() == item.getCodigo()){
+                throw new CadastroDuplicadoException("Já existe um item com este código: " + item.getCodigo());
+            }
+        }
+
         acervo.add(item);
     }
 
-    public void novoUsuario (Usuario usuario){
+    public void novoUsuario (Usuario usuario) throws CadastroDuplicadoException{
+        for (Usuario u : usuarios) {
+            if(u.getMatricula() == usuario.getMatricula()){
+                throw new CadastroDuplicadoException("Já existe um usuário com essa matrícula: " + usuario.getMatricula());
+            }
+        }
         usuarios.add(usuario);
     }
 
