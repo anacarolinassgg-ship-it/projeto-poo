@@ -30,6 +30,13 @@ public class Main {
         b1.novoUsuario(new Usuario(202602, "Maria Joaquina", TipoUsuario.ALUNO));
         b1.novoUsuario(new Usuario(202603, "Ivan", TipoUsuario.PROFESSOR));
         
+        try {
+            b1.emprestar(1, 202601);
+        } catch (NaoEncontradoException e){
+            return;
+        }
+        
+
         int opcao = 0;
         Scanner sc = new Scanner(System.in);
 
@@ -59,18 +66,35 @@ public class Main {
                     System.out.println("Opção escolhida: " + opcao);
                     break;
 
-                case 4: 
-                    System.out.println("Opção escolhida: " + opcao);
-                    break;
+                case 4: {
+                    System.out.println("Digite o código do item: ");
+                    int codigo = sc.nextInt();
 
-                case 5:
-                    System.out.println("Opção escolhida: " + opcao);
+                    try {
+                        b1.devolver(codigo);
+                        System.out.println("Item devolvido: " + codigo);
+                    } catch (NaoEncontradoException e) {
+                        System.out.println("Erro: " + e.getMessage());
+                    }
                     break;
-
-                case 6:
-                    System.out.println("Opção escolhida: " + opcao);
+                }
+                case 5: {
+                    List<ItemAcervo> acervo = b1.getAcervo();
+                    for (ItemAcervo item : acervo){
+                        System.out.println(item);
+                    }
                     break;
-
+                }
+                case 6: {
+                    List<Emprestimo> emprestimos = b1.getEmprestimos();
+                    if (!emprestimos.isEmpty()) {
+                        for (Emprestimo emprestimo : emprestimos){
+                        System.out.println(emprestimo);
+                    }
+                    } else { System.out.println("Nenhum empréstimo ativo"); }
+                    
+                    break;
+                }
                 case 0:
                     System.out.println("Saindo do menu");
                     break;
