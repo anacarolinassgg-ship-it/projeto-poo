@@ -3,6 +3,10 @@ package modelo;
 import java.util.ArrayList;
 import java.util.List;
 
+import excecoes.ItemIndisponivelException;
+import excecoes.LimiteEmprestimosException;
+import excecoes.NaoEncontradoException;
+
 public class Biblioteca {
 
     private List<ItemAcervo> acervo = new ArrayList<>();
@@ -17,29 +21,29 @@ public class Biblioteca {
         usuarios.add(usuario);
     }
 
-    public ItemAcervo buscarItem (int numCodigo){
+    public ItemAcervo buscarItem (int numCodigo) throws NaoEncontradoException{
         for (ItemAcervo i : acervo){
             if (i.getCodigo() == numCodigo) {
                 return i;
             }
         }
-        return null;
+        throw new NaoEncontradoException("Item não encontrado");
     }
-    public Usuario buscarUsuario (int numMatricula){
+    public Usuario buscarUsuario (int numMatricula) throws NaoEncontradoException{
         for (Usuario u : usuarios){
             if (u.getMatricula() == numMatricula) {
                 return u;
             }
         }
-        return null;
+        throw new NaoEncontradoException("Usuário não encontrado");
     }
 
-    public void emprestar(int numCodigo, int numMatricula){
+    public void emprestar(int numCodigo, int numMatricula) throws ItemIndisponivelException, LimiteEmprestimosException, NaoEncontradoException{
         Usuario usuario = buscarUsuario(numMatricula);
         ItemAcervo item = buscarItem(numCodigo);
 
         if (!item.isDisponivel()) {
-            return;
+            throw new ItemIndisponivelException("O item já está emprestado");
         }
 
         int quantidade = 0;
@@ -51,7 +55,7 @@ public class Biblioteca {
         }
 
         if (quantidade >= usuario.getLimite()) {
-            return;
+            throw new LimiteEmprestimosException("Usuário atingiu o limite de empréstimos");
         }
 
         Emprestimo novo = new Emprestimo(usuario, item);
@@ -59,11 +63,7 @@ public class Biblioteca {
         item.emprestar();
     }
 
-    public List<Emprestimo> getEmprestimos(){
-        return emprestimos;
-    }
-
-    public void devolver(int numCodigo){
+    public void devolver(int numCodigo) throws NaoEncontradoException{
         
         for(Emprestimo e : emprestimos){
             if (e.getItemAcervo().getCodigo() == numCodigo){
@@ -72,5 +72,18 @@ public class Biblioteca {
                 return;
             }
         }
+        throw new NaoEncontradoException("Empréstimo inválido");
+    }
+
+    public List<Emprestimo> getEmprestimos(){
+        return emprestimos;
+    }
+
+    public List<ItemAcervo> getAcervo(){
+        return acervo;
+    }
+
+    public List<Usuario> getUsuarios(){
+        return usuarios;
     }
 }
