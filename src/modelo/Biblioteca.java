@@ -62,4 +62,15 @@ public class Biblioteca {
     public List<Emprestimo> getEmprestimos(){
         return emprestimos;
     }
+
+    public void devolver(int numCodigo){
+        
+        for(Emprestimo e : emprestimos){
+            if (e.getItemAcervo().getCodigo() == numCodigo){
+                e.getItemAcervo().devolver();
+                emprestimos.remove(e);
+                return;
+            }
+        }
+    }
 }

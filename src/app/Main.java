@@ -33,7 +33,9 @@ public class Main {
         //System.out.println(b1.buscarItem(4));
 
         b1.emprestar(1,202601);
+        b1.devolver(1);
         b1.emprestar(1, 202602);
+
 
         System.out.println(b1.getEmprestimos());
         System.out.println(b1.buscarItem(1));
