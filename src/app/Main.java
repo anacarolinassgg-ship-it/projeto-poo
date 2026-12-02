@@ -22,14 +22,21 @@ public class Main {
         b1.novoItem(new Dvd(3, "Catch Me If You Can", 141));
         b1.novoItem(new Livro(4, "Crime e Castigo", "Fiodor Dotoievski", "978-85-7326-646-7"));
 
-        System.out.println(TipoUsuario.PROFESSOR.getLimiteEmprestimos());
+        //System.out.println(TipoUsuario.PROFESSOR.getLimiteEmprestimos());
 
         b1.novoUsuario(new Usuario(202601, "Davi Brito",TipoUsuario.PROFESSOR));
         b1.novoUsuario(new Usuario(202602, "Maria Joaquina", TipoUsuario.ALUNO));
-        b1.novoUsuario(new Usuario(15, "Ivan", TipoUsuario.PROFESSOR));
+        b1.novoUsuario(new Usuario(202603, "Ivan", TipoUsuario.PROFESSOR));
 
-        System.out.println(b1.buscarItem(3));
-        System.out.println(b1.buscarUsuario(202602));
-        System.out.println(b1.buscarItem(4));
+        //System.out.println(b1.buscarItem(3));
+        //System.out.println(b1.buscarUsuario(202602));
+        //System.out.println(b1.buscarItem(4));
+
+        b1.emprestar(1,202601);
+        b1.emprestar(1, 202602);
+
+        System.out.println(b1.getEmprestimos());
+        System.out.println(b1.buscarItem(1));
+
     }
 }

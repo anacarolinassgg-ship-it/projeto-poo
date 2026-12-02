@@ -34,4 +34,32 @@ public class Biblioteca {
         return null;
     }
 
+    public void emprestar(int numCodigo, int numMatricula){
+        Usuario usuario = buscarUsuario(numMatricula);
+        ItemAcervo item = buscarItem(numCodigo);
+
+        if (!item.isDisponivel()) {
+            return;
+        }
+
+        int quantidade = 0;
+
+        for(Emprestimo e : emprestimos){
+            if (e.getUsuario() == usuario) {
+                quantidade++;
+            }
+        }
+
+        if (quantidade >= usuario.getLimite()) {
+            return;
+        }
+
+        Emprestimo novo = new Emprestimo(usuario, item);
+        emprestimos.add(novo);
+        item.emprestar();
+    }
+
+    public List<Emprestimo> getEmprestimos(){
+        return emprestimos;
+    }
 }
